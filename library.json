@@ -1,0 +1,51 @@
+{
+  "title": "Find The Location",
+  "description": "Jogo educacional em que o aluno marca no mapa o local correto com base em uma pergunta e mídia de apoio.",
+  "majorVersion": 0,
+  "minorVersion": 1,
+  "patchVersion": 0,
+  "runnable": 1,
+  "machineName": "H5P.FindTheLocation",
+  "author": "Matheus Mathias",
+  "license": "MIT",
+  "embedTypes": [
+    "div"
+  ],
+  "preloadedJs": [
+    {
+      "path": "leaflet/leaflet.js"
+    },
+    {
+      "path": "find-the-location.js"
+    }
+  ],
+  "preloadedCss": [
+    {
+      "path": "leaflet/leaflet.css"
+    }
+  ],
+  "preloadedDependencies": [
+    {
+      "machineName": "H5P.Question",
+      "majorVersion": 1,
+      "minorVersion": 5
+    },
+    {
+      "machineName": "H5P.Image",
+      "majorVersion": 1,
+      "minorVersion": 1
+    },
+    {
+      "machineName": "H5P.Video",
+      "majorVersion": 1,
+      "minorVersion": 6
+    }
+  ],
+  "editorDependencies": [
+    {
+      "machineName": "H5PEditor.MapPointSelector",
+      "majorVersion": 1,
+      "minorVersion": 0
+    }
+  ]
+}

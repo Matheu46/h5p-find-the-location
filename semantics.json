@@ -1,0 +1,75 @@
+[
+  {
+    "name": "question",
+    "type": "text",
+    "label": "Pergunta",
+    "importance": "high",
+    "widget": "html",
+    "enterMode": "p",
+    "tags": [
+      "strong",
+      "em",
+      "u",
+      "a",
+      "p",
+      "br",
+      "ul",
+      "ol",
+      "li"
+    ],
+    "placeholder": "Descreva a situação e peça para o aluno marcar o local correto no mapa."
+  },
+  {
+    "name": "media",
+    "type": "library",
+    "label": "Mídia",
+    "optional": true,
+    "description": "Imagem ou vídeo opcional para contextualizar a atividade.",
+    "options": [
+      "H5P.Image 1.1",
+      "H5P.Video 1.6"
+    ]
+  },
+  {
+    "name": "correctLocation",
+    "type": "group",
+    "label": "Local correto",
+    "importance": "high",
+    "widget": "MapPointSelector",
+    "fields": [
+      {
+        "name": "latitude",
+        "type": "number",
+        "label": "Latitude",
+        "decimals": 6,
+        "min": -90,
+        "max": 90
+      },
+      {
+        "name": "longitude",
+        "type": "number",
+        "label": "Longitude",
+        "decimals": 6,
+        "min": -180,
+        "max": 180
+      }
+    ]
+  },
+  {
+    "name": "toleranceRadius",
+    "type": "number",
+    "label": "Raio de tolerância",
+    "description": "Distância em quilômetros que ainda garante nota máxima.",
+    "min": 0,
+    "decimals": 2,
+    "default": 10
+  },
+  {
+    "name": "maxScore",
+    "type": "number",
+    "label": "Nota máxima",
+    "description": "Pontuação máxima enviada ao LMS.",
+    "min": 1,
+    "default": 10
+  }
+]

@@ -1,8 +1,6 @@
 (function (H5P, $) {
   'use strict';
 
-  var MAX_DECAY_DISTANCE_KM = 20037.5;
-
   function FindTheLocation(params, contentId, extras) {
     H5P.Question.call(this, 'find-the-location');
 
@@ -14,6 +12,7 @@
         longitude: 0
       },
       toleranceRadius: 10,
+      maxPenaltyDistance: 2000,
       maxScore: 10
     }, params);
 
@@ -203,6 +202,7 @@
 
   FindTheLocation.prototype.calculateScore = function (distanceKm) {
     var tolerance = Math.max(0, Number(this.params.toleranceRadius) || 0);
+    var maxPenalty = Math.max(0, Number(this.params.maxPenaltyDistance) || 0);
     var maxScore = this.getMaxScore();
     var normalizedDistance;
 
@@ -210,11 +210,15 @@
       return maxScore;
     }
 
-    if (tolerance >= MAX_DECAY_DISTANCE_KM) {
+    if (distanceKm >= maxPenalty) {
       return 0;
     }
 
-    normalizedDistance = 1 - ((distanceKm - tolerance) / (MAX_DECAY_DISTANCE_KM - tolerance));
+    if (maxPenalty <= tolerance) {
+      return 0;
+    }
+
+    normalizedDistance = 1 - ((distanceKm - tolerance) / (maxPenalty - tolerance));
     normalizedDistance = Math.max(0, Math.min(1, normalizedDistance));
 
     return Math.round((maxScore * normalizedDistance) * 100) / 100;

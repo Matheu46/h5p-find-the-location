@@ -59,10 +59,19 @@
     "name": "toleranceRadius",
     "type": "number",
     "label": "Raio de tolerância",
-    "description": "Distância em quilômetros que ainda garante nota máxima.",
+    "description": "Distância em quilômetros que ainda garante nota máxima. Sugestões de escala: Global (Mundo) = 50 | Nacional (País) = 5 | Municipal (Cidade) = 0.5",
     "min": 0,
     "decimals": 2,
-    "default": 10
+    "default": 5
+  },
+  {
+    "name": "maxPenaltyDistance",
+    "type": "number",
+    "label": "Distância para nota zero",
+    "description": "Distância em quilômetros a partir da qual o aluno receberá nota 0. Sugestões de escala: Global (Mundo) = 10000 | Nacional (País) = 2000 | Municipal (Cidade) = 30",
+    "min": 0,
+    "decimals": 2,
+    "default": 2000
   },
   {
     "name": "maxScore",

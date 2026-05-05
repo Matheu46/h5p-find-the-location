@@ -13,18 +13,16 @@
   ],
   "preloadedJs": [
     {
-      "path": "leaflet/leaflet.js"
-    },
-    {
       "path": "find-the-location.js"
     }
   ],
-  "preloadedCss": [
-    {
-      "path": "leaflet/leaflet.css"
-    }
-  ],
+  "preloadedCss": [],
   "preloadedDependencies": [
+    {
+      "machineName": "H5P.Leaflet",
+      "majorVersion": 1,
+      "minorVersion": 9
+    },
     {
       "machineName": "H5P.Question",
       "majorVersion": 1,

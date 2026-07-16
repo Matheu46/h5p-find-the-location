@@ -1,0 +1,23 @@
+{
+  "name": "h5p-find-the-location",
+  "version": "0.1.0",
+  "description": "Jogo educacional em que o aluno marca no mapa o local correto com base em uma pergunta e mídia de apoio.",
+  "private": true,
+  "scripts": {
+    "build": "webpack --mode=production",
+    "watch": "webpack --mode=development --watch"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.22.0",
+    "@babel/preset-env": "^7.22.0",
+    "babel-loader": "^9.1.0",
+    "css-loader": "^6.8.0",
+    "mini-css-extract-plugin": "^2.7.0",
+    "sass": "^1.63.0",
+    "sass-loader": "^13.3.0",
+    "terser-webpack-plugin": "^5.3.0",
+    "webpack": "^5.85.0",
+    "webpack-cli": "^5.1.0"
+  },
+  "type": "module"
+}

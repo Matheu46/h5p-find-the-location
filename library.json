@@ -13,10 +13,14 @@
   ],
   "preloadedJs": [
     {
-      "path": "find-the-location.js"
+      "path": "dist/h5p-find-the-location.js"
     }
   ],
-  "preloadedCss": [],
+  "preloadedCss": [
+    {
+      "path": "dist/h5p-find-the-location.css"
+    }
+  ],
   "preloadedDependencies": [
     {
       "machineName": "H5P.Leaflet",

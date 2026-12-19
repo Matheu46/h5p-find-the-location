@@ -1,0 +1,90 @@
+# Build and attach a .h5p library asset when a GitHub Release is published.
+
+name: Build and Attach H5P Library Asset
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pack-h5p:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Read and validate library.json version
+        id: version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          MACHINE_NAME=$(node -p "require('./library.json').machineName")
+          MAJOR=$(node -p "require('./library.json').majorVersion")
+          MINOR=$(node -p "require('./library.json').minorVersion")
+          PATCH=$(node -p "require('./library.json').patchVersion")
+          LIB_VERSION="${MAJOR}.${MINOR}.${PATCH}"
+
+          if [ "${{ github.event_name }}" = "release" ]; then
+            TAG_VERSION="${RELEASE_TAG#v}"
+            if [ "${TAG_VERSION}" != "${LIB_VERSION}" ]; then
+              echo "::error::Release tag '${RELEASE_TAG}' (normalized: '${TAG_VERSION}') does not match library.json version '${LIB_VERSION}'."
+              exit 1
+            fi
+          fi
+
+          echo "machine_name=${MACHINE_NAME}" >> "$GITHUB_OUTPUT"
+          echo "major=${MAJOR}" >> "$GITHUB_OUTPUT"
+          echo "minor=${MINOR}" >> "$GITHUB_OUTPUT"
+          echo "patch=${PATCH}" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies and build
+        run: |
+          if [ -f package.json ]; then
+            npm ci
+            npm run build --if-present
+          fi
+
+      - name: Package H5P library archive
+        id: pack
+        run: |
+          FOLDER="${{ steps.version.outputs.machine_name }}-${{ steps.version.outputs.major }}.${{ steps.version.outputs.minor }}"
+          ASSET="${FOLDER}.${{ steps.version.outputs.patch }}.h5p"
+
+          mkdir -p "/tmp/h5p-build/${FOLDER}"
+
+          RSYNC_EXCLUDES=(
+            --exclude='.git*'
+            --exclude='.github'
+          )
+          if [ -f .h5pignore ]; then
+            RSYNC_EXCLUDES+=(--exclude-from='.h5pignore')
+          fi
+
+          rsync -av "${RSYNC_EXCLUDES[@]}" ./ "/tmp/h5p-build/${FOLDER}/"
+
+          (cd /tmp/h5p-build && zip -r "${GITHUB_WORKSPACE}/${ASSET}" "${FOLDER}")
+          echo "asset=${ASSET}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload .h5p artifact (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pack.outputs.asset }}
+          path: ${{ steps.pack.outputs.asset }}
+
+      - name: Upload .h5p asset to GitHub Release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" "${{ steps.pack.outputs.asset }}" --clobber

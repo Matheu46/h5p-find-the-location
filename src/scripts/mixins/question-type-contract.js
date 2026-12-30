@@ -40,11 +40,7 @@ export default class QuestionTypeContract {
     this.answered = true;
     this.solutionShown = true;
 
-    if (this.confirmButton) {
-      this.confirmButton.disabled = true;
-      this.confirmButton.textContent = this.params.l10n.guessConfirmed;
-    }
-
+    this.setStatus('confirmed', this.params.l10n.guessConfirmed);
     this.hideButton('check-answer');
     this.hideButton('show-solution');
 
@@ -62,7 +58,7 @@ export default class QuestionTypeContract {
       const formattedDistance = this.distanceKm !== null ?
         Util.formatDistance(this.distanceKm, this.params.l10n.distanceUnit) :
         '';
-      this.mapComponent.showResult(correctCoords, formattedDistance);
+      this.mapComponent.showResult(correctCoords, formattedDistance, this.isPassed());
     }
 
     this.trigger('resize');
@@ -81,11 +77,7 @@ export default class QuestionTypeContract {
     this.userCoords = null;
     this.distanceKm = null;
 
-    if (this.confirmButton) {
-      this.confirmButton.disabled = true;
-      this.confirmButton.textContent = this.params.l10n.clickToMark;
-    }
-
+    this.setStatus('idle', this.params.l10n.clickToMark);
     this.hideButton('check-answer');
     this.hideButton('show-solution');
     this.hideButton('try-again');

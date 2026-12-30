@@ -42,6 +42,13 @@ const ICON_MAP = [
   '<line x1="7" y1="3" x2="7" y2="15"/><line x1="13" y1="5" x2="13" y2="17"/></svg>',
 ].join('');
 
+const ICON_PIN = [
+  '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor"',
+  ' stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+  '<path d="M10 2a5.5 5.5 0 0 0-5.5 5.5c0 4.2 5.5 10.5 5.5 10.5s5.5-6.3 5.5-10.5A5.5 5.5 0 0 0 10 2z"/>',
+  '<circle cx="10" cy="7.5" r="2"/></svg>',
+].join('');
+
 export default class FindTheLocation extends H5P.Question {
   /**
    * @class
@@ -119,7 +126,8 @@ export default class FindTheLocation extends H5P.Question {
     this.mapPanel = null;
     this.expandButton = null;
     this.reopenMapButton = null;
-    this.confirmButton = null;
+    this.statusTextElement = null;
+    this.statusBarElement = null;
     this.mediaInstance = null;
   }
 
@@ -148,18 +156,14 @@ export default class FindTheLocation extends H5P.Question {
    * Register DOM elements with H5P.Question.
    */
   registerDomElements() {
+    // 1. Native H5P.Question introduction at the top
     if (this.params.question) {
       const introduction = document.createElement('div');
-      introduction.className = 'h5p-find-the-location-introduction';
-
-      const question = document.createElement('div');
-      question.className = 'h5p-find-the-location-question';
-      question.innerHTML = this.params.question;
-      introduction.appendChild(question);
-
+      introduction.innerHTML = this.params.question;
       this.setIntroduction(introduction);
     }
 
+    // 2. Interactive stage (media + floating expandable map panel, or full-stage map)
     const content = document.createElement('div');
     content.className = 'h5p-find-the-location-content';
 
@@ -170,18 +174,24 @@ export default class FindTheLocation extends H5P.Question {
       this.attachMedia(stage);
     }
 
-    // Floating / expandable map panel
     this.mapPanel = document.createElement('div');
     this.mapPanel.className = 'h5p-find-the-location-map-panel';
 
+    // Map header toolbar (styled with H5P theme tokens)
+    const toolbar = document.createElement('div');
+    toolbar.className = 'h5p-find-the-location-map-toolbar';
+
+    const titleWrap = document.createElement('div');
+    titleWrap.className = 'h5p-find-the-location-map-title-wrap';
+    titleWrap.innerHTML = ICON_MAP;
+
+    const title = document.createElement('span');
+    title.className = 'h5p-find-the-location-map-title';
+    title.textContent = this.params.l10n.mapTitle;
+    titleWrap.appendChild(title);
+    toolbar.appendChild(titleWrap);
+
     if (this.hasMedia) {
-      const toolbar = document.createElement('div');
-      toolbar.className = 'h5p-find-the-location-map-toolbar';
-
-      const title = document.createElement('span');
-      title.className = 'h5p-find-the-location-map-title';
-      title.textContent = this.params.l10n.mapTitle;
-
       const actions = document.createElement('div');
       actions.className = 'h5p-find-the-location-map-actions';
 
@@ -207,39 +217,38 @@ export default class FindTheLocation extends H5P.Question {
 
       actions.appendChild(this.expandButton);
       actions.appendChild(collapseButton);
-      toolbar.appendChild(title);
       toolbar.appendChild(actions);
-      this.mapPanel.appendChild(toolbar);
     }
+
+    this.mapPanel.appendChild(toolbar);
 
     const mapContainer = document.createElement('div');
     mapContainer.className = 'h5p-find-the-location-map';
+    mapContainer.setAttribute('role', 'region');
+    mapContainer.setAttribute('aria-label', this.params.l10n.mapTitle);
     this.mapPanel.appendChild(mapContainer);
 
-    const footer = document.createElement('div');
-    footer.className = 'h5p-find-the-location-map-footer';
+    // Subtle themed status bar inside the map footer
+    this.statusBarElement = document.createElement('div');
+    this.statusBarElement.className = 'h5p-find-the-location-map-status';
+    this.statusBarElement.innerHTML = ICON_PIN;
 
-    this.confirmButton = document.createElement('button');
-    this.confirmButton.type = 'button';
-    this.confirmButton.className = 'h5p-find-the-location-confirm-btn';
-    this.confirmButton.textContent = this.params.l10n.clickToMark;
-    this.confirmButton.disabled = true;
-    this.confirmButton.addEventListener('click', () => {
-      this.checkAnswer();
-    });
+    this.statusTextElement = document.createElement('span');
+    this.statusTextElement.className = 'h5p-find-the-location-map-status-text';
+    this.statusTextElement.textContent = this.params.l10n.clickToMark;
+    this.statusBarElement.appendChild(this.statusTextElement);
+    this.mapPanel.appendChild(this.statusBarElement);
 
-    footer.appendChild(this.confirmButton);
-    this.mapPanel.appendChild(footer);
     stage.appendChild(this.mapPanel);
 
     if (this.hasMedia) {
       this.reopenMapButton = document.createElement('button');
       this.reopenMapButton.type = 'button';
       this.reopenMapButton.className = 'h5p-find-the-location-reopen-btn';
+      this.reopenMapButton.innerHTML = ICON_MAP;
 
       const reopenLabel = document.createElement('span');
       reopenLabel.textContent = this.params.l10n.openMap;
-      this.reopenMapButton.innerHTML = ICON_MAP;
       this.reopenMapButton.appendChild(reopenLabel);
       this.reopenMapButton.hidden = true;
       this.reopenMapButton.addEventListener('click', () => {
@@ -251,8 +260,10 @@ export default class FindTheLocation extends H5P.Question {
     content.appendChild(stage);
     this.setContent(content);
 
+    // 3. Official H5P.Question action buttons
     this.addButtons();
 
+    // 4. Initialize Leaflet map component
     this.mapComponent = new MapComponent(
       mapContainer,
       {
@@ -290,7 +301,7 @@ export default class FindTheLocation extends H5P.Question {
   }
 
   /**
-   * Register standard H5P.Question buttons.
+   * Register standard H5P.Question buttons with official theme styles and icons.
    */
   addButtons() {
     this.addButton(
@@ -304,6 +315,8 @@ export default class FindTheLocation extends H5P.Question {
         'aria-label': this.params.a11y.checkAnswer,
       },
       {
+        styleType: 'primary',
+        icon: 'check',
         contentData: this.extras,
         textIfSubmitting: this.params.l10n.submitAnswer,
       },
@@ -319,6 +332,10 @@ export default class FindTheLocation extends H5P.Question {
       {
         'aria-label': this.params.a11y.showSolution,
       },
+      {
+        styleType: 'secondary',
+        icon: 'show-solutions',
+      },
     );
 
     this.addButton(
@@ -331,32 +348,26 @@ export default class FindTheLocation extends H5P.Question {
       {
         'aria-label': this.params.a11y.tryAgain,
       },
+      {
+        styleType: 'secondary',
+        icon: 'retry',
+      },
     );
   }
 
   /**
-   * Restore previously saved state from LMS if available.
+   * Update the map panel footer status bar text and visual state.
+   * @param {'idle'|'marked'|'confirmed'} state Visual state.
+   * @param {string} text Status message.
    */
-  restorePreviousState() {
-    const state = this.extras?.previousState;
-    if (!state || typeof state !== 'object') {
+  setStatus(state, text) {
+    if (!this.statusBarElement || !this.statusTextElement) {
       return;
     }
 
-    if (
-      state.userCoords &&
-      typeof state.userCoords.lat === 'number' &&
-      typeof state.userCoords.lng === 'number'
-    ) {
-      this.setUserMarker(state.userCoords, { silent: true });
-    }
-
-    if (state.answered) {
-      this.checkAnswer({ silent: true, showSolutionImmediately: Boolean(state.solutionShown) });
-    }
-    else if (state.solutionShown) {
-      this.showSolutions();
-    }
+    this.statusBarElement.classList.toggle('is-marked', state === 'marked');
+    this.statusBarElement.classList.toggle('is-confirmed', state === 'confirmed');
+    this.statusTextElement.textContent = text;
   }
 
   /**
@@ -413,7 +424,7 @@ export default class FindTheLocation extends H5P.Question {
   }
 
   /**
-   * Attach media content.
+   * Attach media content inside the stage.
    * @param {HTMLElement} container Stage element.
    */
   attachMedia(container) {
@@ -431,6 +442,31 @@ export default class FindTheLocation extends H5P.Question {
   }
 
   /**
+   * Restore previously saved state from LMS if available.
+   */
+  restorePreviousState() {
+    const state = this.extras?.previousState;
+    if (!state || typeof state !== 'object') {
+      return;
+    }
+
+    if (
+      state.userCoords &&
+      typeof state.userCoords.lat === 'number' &&
+      typeof state.userCoords.lng === 'number'
+    ) {
+      this.setUserMarker(state.userCoords, { silent: true });
+    }
+
+    if (state.answered) {
+      this.checkAnswer({ silent: true, showSolutionImmediately: Boolean(state.solutionShown) });
+    }
+    else if (state.solutionShown) {
+      this.showSolutions();
+    }
+  }
+
+  /**
    * Handle user choosing a coordinate.
    * @param {{ lat: number, lng: number }} coords Chosen coordinates.
    * @param {object} [options] Options.
@@ -441,11 +477,7 @@ export default class FindTheLocation extends H5P.Question {
     this.answerGiven = true;
     this.contentWasReset = false;
 
-    if (this.confirmButton) {
-      this.confirmButton.disabled = false;
-      this.confirmButton.textContent = this.params.l10n.confirmGuess;
-    }
-
+    this.setStatus('marked', this.params.l10n.userGuessMarker);
     this.showButton('check-answer');
 
     if (this.mapComponent) {
@@ -482,11 +514,7 @@ export default class FindTheLocation extends H5P.Question {
     );
     this.answered = true;
 
-    if (this.confirmButton) {
-      this.confirmButton.disabled = true;
-      this.confirmButton.textContent = this.params.l10n.guessConfirmed;
-    }
-
+    this.setStatus('confirmed', this.params.l10n.guessConfirmed);
     this.hideButton('check-answer');
 
     const formattedDistance = Util.formatDistance(this.distanceKm, this.params.l10n.distanceUnit);
@@ -500,7 +528,7 @@ export default class FindTheLocation extends H5P.Question {
         this.setMapCollapsed(false);
         this.setMapExpanded(true);
       }
-      this.mapComponent.showResult(correctCoords, formattedDistance);
+      this.mapComponent.showResult(correctCoords, formattedDistance, this.isPassed());
     }
     else if (this.params.behaviour.enableSolutionsButton) {
       this.showButton('show-solution');
@@ -542,7 +570,10 @@ export default class FindTheLocation extends H5P.Question {
       return true;
     }
 
-    const passPercentage = Math.max(0, Math.min(PERCENT_MULTIPLIER, Number(this.params.behaviour.passPercentage) || 0));
+    const passPercentage = Math.max(
+      0,
+      Math.min(PERCENT_MULTIPLIER, Number(this.params.behaviour.passPercentage) || 0),
+    );
     return ((this.getScore() / maxScore) * PERCENT_MULTIPLIER) >= passPercentage;
   }
 }

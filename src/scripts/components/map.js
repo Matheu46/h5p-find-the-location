@@ -181,8 +181,9 @@ export default class MapComponent {
    * Show the correct location marker and, if user placed a pin, the connecting line.
    * @param {object} correctCoords Correct coordinate pair ({ lat, lng }).
    * @param {string} [distanceLabel] Optional formatted distance label for the line tooltip.
+   * @param {boolean} [isCorrect] Whether the learner's attempt passed.
    */
-  showResult(correctCoords, distanceLabel = '') {
+  showResult(correctCoords, distanceLabel = '', isCorrect = false) {
     const correctLatLng = L.latLng(correctCoords.lat, correctCoords.lng);
 
     if (!this.correctMarker) {
@@ -195,7 +196,7 @@ export default class MapComponent {
         permanent: true,
         direction: 'top',
         offset: [0, TOOLTIP_OFFSET_Y_PX],
-        className: 'h5p-find-the-location-tooltip h5p-find-the-location-tooltip--correct',
+        className: 'h5p-find-the-location-tooltip h5p-find-the-location-tooltip--solution',
       }).openTooltip();
     }
     else {
@@ -204,13 +205,16 @@ export default class MapComponent {
 
     if (this.userMarker) {
       const userLatLng = this.userMarker.getLatLng();
+      const userStateClass = isCorrect ?
+        'h5p-find-the-location-tooltip--correct' :
+        'h5p-find-the-location-tooltip--incorrect';
 
       this.userMarker.unbindTooltip();
       this.userMarker.bindTooltip(this.labels.userGuess, {
         permanent: true,
         direction: 'top',
         offset: [0, TOOLTIP_OFFSET_Y_PX],
-        className: 'h5p-find-the-location-tooltip h5p-find-the-location-tooltip--user',
+        className: `h5p-find-the-location-tooltip ${userStateClass}`,
       }).openTooltip();
 
       if (!this.resultLine) {

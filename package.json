@@ -1,17 +1,21 @@
 {
   "name": "h5p-find-the-location",
   "version": "0.1.0",
-  "description": "Jogo educacional em que o aluno marca no mapa o local correto com base em uma pergunta e mídia de apoio.",
+  "description": "Educational game where learners mark the correct location on a map based on a question and optional media.",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "webpack --mode=production",
-    "watch": "webpack --mode=development --watch"
+    "watch": "webpack --mode=development --watch",
+    "lint": "eslint './src/**/*.js'"
   },
   "devDependencies": {
     "@babel/core": "^7.22.0",
     "@babel/preset-env": "^7.22.0",
     "babel-loader": "^9.1.0",
     "css-loader": "^6.8.0",
+    "eslint": "^9.0.0",
+    "eslint-config-snordian-h5p": "github:otacke/eslint-config-snordian-h5p",
     "mini-css-extract-plugin": "^2.7.0",
     "sass": "^1.63.0",
     "sass-loader": "^13.3.0",
@@ -19,5 +23,5 @@
     "webpack": "^5.85.0",
     "webpack-cli": "^5.1.0"
   },
-  "type": "module"
+  "browserslist": "> 0.5%, last 2 versions, Firefox ESR, not dead"
 }

@@ -3,6 +3,12 @@ src
 .babelrc
 .gitignore
 .h5pignore
+.github
+eslint.config.*
+.eslintrc*
+.prettierrc*
+.stylelintrc*
+crowdin.yml
 webpack.config.js
 package.json
 package-lock.json

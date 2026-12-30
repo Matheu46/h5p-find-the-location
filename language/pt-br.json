@@ -1,0 +1,169 @@
+{
+  "semantics": [
+    {
+      "label": "Pergunta",
+      "placeholder": "Descreva a situação e peça para o aluno marcar o local correto no mapa."
+    },
+    {
+      "label": "Mídia",
+      "description": "Imagem ou vídeo opcional para contextualizar a atividade."
+    },
+    {
+      "label": "Local correto",
+      "fields": [
+        {
+          "label": "Latitude"
+        },
+        {
+          "label": "Longitude"
+        }
+      ]
+    },
+    {
+      "label": "Raio de tolerância",
+      "description": "Distância em quilômetros que ainda garante nota máxima. Sugestões de escala: Global (Mundo) = 50 | Nacional (País) = 5 | Municipal (Cidade) = 0.5"
+    },
+    {
+      "label": "Distância para nota zero",
+      "description": "Distância em quilômetros a partir da qual o aluno receberá nota 0. Sugestões de escala: Global (Mundo) = 10000 | Nacional (País) = 2000 | Municipal (Cidade) = 30"
+    },
+    {
+      "label": "Nota máxima",
+      "description": "Pontuação máxima enviada ao LMS."
+    },
+    {
+      "label": "Feedback geral",
+      "fields": [
+        {
+          "widgets": [
+            {
+              "label": "Padrão"
+            }
+          ],
+          "label": "Definir feedback personalizado para qualquer faixa de pontuação",
+          "description": "Clique no botão \"Adicionar faixa\" para adicionar quantas faixas precisar. Exemplo: 0-20% Pontuação baixa, 21-91% Pontuação média, 91-100% Ótima pontuação!",
+          "entity": "faixa",
+          "field": {
+            "fields": [
+              {
+                "label": "Faixa de pontuação"
+              },
+              {},
+              {
+                "label": "Feedback para a faixa de pontuação definida",
+                "placeholder": "Preencha o feedback"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "Configurações comportamentais",
+      "description": "Estas opções permitem controlar como a atividade se comporta.",
+      "fields": [
+        {
+          "label": "Habilitar \"Tentar novamente\""
+        },
+        {
+          "label": "Habilitar botão \"Mostrar solução\""
+        },
+        {
+          "label": "Porcentagem de aprovação",
+          "description": "Porcentagem da pontuação máxima necessária para ser aprovado na atividade."
+        }
+      ]
+    },
+    {
+      "label": "Interface do usuário",
+      "fields": [
+        {
+          "label": "Texto do botão \"Verificar\"",
+          "default": "Verificar"
+        },
+        {
+          "label": "Texto do botão \"Enviar\"",
+          "default": "Enviar"
+        },
+        {
+          "label": "Texto do botão \"Tentar novamente\"",
+          "default": "Tentar novamente"
+        },
+        {
+          "label": "Texto do botão \"Mostrar solução\"",
+          "default": "Mostrar solução"
+        },
+        {
+          "label": "Título do painel do mapa",
+          "default": "Mapa"
+        },
+        {
+          "label": "Texto do botão \"Abrir mapa\"",
+          "default": "Abrir mapa"
+        },
+        {
+          "label": "Texto de dica antes de marcar no mapa",
+          "default": "Clique no mapa para marcar"
+        },
+        {
+          "label": "Texto do botão de confirmar palpite",
+          "default": "Confirmar palpite"
+        },
+        {
+          "label": "Texto após o palpite ser confirmado",
+          "default": "Palpite confirmado"
+        },
+        {
+          "label": "Rótulo do marcador do palpite do aluno",
+          "default": "Seu palpite"
+        },
+        {
+          "label": "Rótulo do marcador do local correto",
+          "default": "Local correto"
+        },
+        {
+          "label": "Unidade de distância"
+        },
+        {
+          "label": "Mensagem de feedback de distância",
+          "description": "Use @distance como marcador de posição para a distância calculada.",
+          "default": "Sua marcação ficou a @distance do local correto."
+        }
+      ]
+    },
+    {
+      "label": "Leitor de tela",
+      "fields": [
+        {
+          "label": "Descrição para tecnologias assistivas do botão \"Verificar\"",
+          "default": "Verificar a resposta. A distância até o local correto e sua pontuação serão exibidas."
+        },
+        {
+          "label": "Descrição para tecnologias assistivas do botão \"Tentar novamente\"",
+          "default": "Tentar novamente a atividade. Redefine sua marcação no mapa e recomeça a atividade."
+        },
+        {
+          "label": "Descrição para tecnologias assistivas do botão \"Mostrar solução\"",
+          "default": "Mostrar a solução. O local correto será destacado no mapa."
+        },
+        {
+          "label": "Rótulo para tecnologias assistivas do botão expandir mapa",
+          "default": "Expandir mapa"
+        },
+        {
+          "label": "Rótulo para tecnologias assistivas do botão reduzir mapa",
+          "default": "Reduzir mapa"
+        },
+        {
+          "label": "Rótulo para tecnologias assistivas do botão ocultar mapa",
+          "default": "Ocultar mapa"
+        },
+        {
+          "label": "Mensagem do seu resultado",
+          "description": "@score será substituído pelo número de pontos. @total será substituído pela pontuação máxima possível.",
+          "default": "Você obteve @score de @total pontos"
+        }
+      ]
+    }
+  ]
+}

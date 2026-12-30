@@ -1,6 +1,6 @@
 {
   "title": "Find The Location",
-  "description": "Jogo educacional em que o aluno marca no mapa o local correto com base em uma pergunta e mídia de apoio.",
+  "description": "Educational game where learners mark the correct location on a map based on a question and optional media.",
   "majorVersion": 0,
   "minorVersion": 1,
   "patchVersion": 0,
@@ -11,6 +11,10 @@
   "embedTypes": [
     "div"
   ],
+  "coreApi": {
+    "majorVersion": 1,
+    "minorVersion": 24
+  },
   "preloadedJs": [
     {
       "path": "dist/h5p-find-the-location.js"
@@ -46,6 +50,11 @@
   "editorDependencies": [
     {
       "machineName": "H5PEditor.MapPointSelector",
+      "majorVersion": 1,
+      "minorVersion": 0
+    },
+    {
+      "machineName": "H5PEditor.RangeList",
       "majorVersion": 1,
       "minorVersion": 0
     }

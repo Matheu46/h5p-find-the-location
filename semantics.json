@@ -2,7 +2,7 @@
   {
     "name": "question",
     "type": "text",
-    "label": "Pergunta",
+    "label": "Question",
     "importance": "high",
     "widget": "html",
     "enterMode": "p",
@@ -17,14 +17,14 @@
       "ol",
       "li"
     ],
-    "placeholder": "Descreva a situação e peça para o aluno marcar o local correto no mapa."
+    "placeholder": "Describe the task and ask the learner to mark the correct location on the map."
   },
   {
     "name": "media",
     "type": "library",
-    "label": "Mídia",
+    "label": "Media",
     "optional": true,
-    "description": "Imagem ou vídeo opcional para contextualizar a atividade.",
+    "description": "Optional image or video to contextualize the activity.",
     "options": [
       "H5P.Image 1.1",
       "H5P.Video 1.6"
@@ -33,7 +33,7 @@
   {
     "name": "correctLocation",
     "type": "group",
-    "label": "Local correto",
+    "label": "Correct location",
     "importance": "high",
     "widget": "MapPointSelector",
     "fields": [
@@ -58,8 +58,8 @@
   {
     "name": "toleranceRadius",
     "type": "number",
-    "label": "Raio de tolerância",
-    "description": "Distância em quilômetros que ainda garante nota máxima. Sugestões de escala: Global (Mundo) = 50 | Nacional (País) = 5 | Municipal (Cidade) = 0.5",
+    "label": "Tolerance radius",
+    "description": "Distance in kilometers that still grants the maximum score. Scale suggestions: Global (World) = 50 | National (Country) = 5 | Municipal (City) = 0.5",
     "min": 0,
     "decimals": 2,
     "default": 5
@@ -67,8 +67,8 @@
   {
     "name": "maxPenaltyDistance",
     "type": "number",
-    "label": "Distância para nota zero",
-    "description": "Distância em quilômetros a partir da qual o aluno receberá nota 0. Sugestões de escala: Global (Mundo) = 10000 | Nacional (País) = 2000 | Municipal (Cidade) = 30",
+    "label": "Zero-score distance",
+    "description": "Distance in kilometers at or beyond which the learner receives 0 points. Scale suggestions: Global (World) = 10000 | National (Country) = 2000 | Municipal (City) = 30",
     "min": 0,
     "decimals": 2,
     "default": 2000
@@ -76,9 +76,264 @@
   {
     "name": "maxScore",
     "type": "number",
-    "label": "Nota máxima",
-    "description": "Pontuação máxima enviada ao LMS.",
+    "label": "Maximum score",
+    "description": "Maximum score reported to the LMS.",
     "min": 1,
     "default": 10
+  },
+  {
+    "name": "overallFeedback",
+    "type": "group",
+    "label": "Overall feedback",
+    "importance": "low",
+    "expanded": true,
+    "fields": [
+      {
+        "name": "overallFeedback",
+        "type": "list",
+        "widgets": [
+          {
+            "name": "RangeList",
+            "label": "Default"
+          }
+        ],
+        "importance": "high",
+        "label": "Define custom feedback for any score range",
+        "description": "Click the \"Add range\" button to add as many ranges as you need. Example: 0-20% Bad score, 21-91% Average score, 91-100% Great score!",
+        "entity": "range",
+        "min": 1,
+        "defaultNum": 1,
+        "optional": true,
+        "field": {
+          "name": "overallFeedback",
+          "type": "group",
+          "importance": "low",
+          "fields": [
+            {
+              "name": "from",
+              "type": "number",
+              "label": "Score range",
+              "min": 0,
+              "max": 100,
+              "default": 0,
+              "unit": "%"
+            },
+            {
+              "name": "to",
+              "type": "number",
+              "min": 0,
+              "max": 100,
+              "default": 100,
+              "unit": "%"
+            },
+            {
+              "name": "feedback",
+              "type": "text",
+              "label": "Feedback for defined score range",
+              "importance": "low",
+              "placeholder": "Fill in the feedback",
+              "optional": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "behaviour",
+    "type": "group",
+    "label": "Behavioural settings",
+    "importance": "low",
+    "description": "These options will let you control how the task behaves.",
+    "fields": [
+      {
+        "name": "enableRetry",
+        "type": "boolean",
+        "label": "Enable \"Retry\"",
+        "importance": "low",
+        "default": true,
+        "optional": true
+      },
+      {
+        "name": "enableSolutionsButton",
+        "type": "boolean",
+        "label": "Enable \"Show solution\" button",
+        "importance": "low",
+        "default": true,
+        "optional": true
+      },
+      {
+        "name": "passPercentage",
+        "type": "number",
+        "label": "Pass percentage",
+        "description": "Percentage of the maximum score required to pass the task.",
+        "importance": "low",
+        "min": 0,
+        "max": 100,
+        "default": 50,
+        "unit": "%",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "name": "l10n",
+    "type": "group",
+    "common": true,
+    "label": "User interface",
+    "importance": "low",
+    "fields": [
+      {
+        "name": "checkAnswer",
+        "type": "text",
+        "label": "Text for \"Check\" button",
+        "importance": "low",
+        "default": "Check"
+      },
+      {
+        "name": "submitAnswer",
+        "type": "text",
+        "label": "Text for \"Submit\" button",
+        "importance": "low",
+        "default": "Submit"
+      },
+      {
+        "name": "tryAgain",
+        "type": "text",
+        "label": "Text for \"Retry\" button",
+        "importance": "low",
+        "default": "Retry"
+      },
+      {
+        "name": "showSolution",
+        "type": "text",
+        "label": "Text for \"Show solution\" button",
+        "importance": "low",
+        "default": "Show solution"
+      },
+      {
+        "name": "mapTitle",
+        "type": "text",
+        "label": "Map panel title",
+        "importance": "low",
+        "default": "Map"
+      },
+      {
+        "name": "openMap",
+        "type": "text",
+        "label": "Text for \"Open map\" button",
+        "importance": "low",
+        "default": "Open map"
+      },
+      {
+        "name": "clickToMark",
+        "type": "text",
+        "label": "Hint text before placing a pin",
+        "importance": "low",
+        "default": "Click on the map to place a pin"
+      },
+      {
+        "name": "confirmGuess",
+        "type": "text",
+        "label": "Text for confirm guess button",
+        "importance": "low",
+        "default": "Confirm guess"
+      },
+      {
+        "name": "guessConfirmed",
+        "type": "text",
+        "label": "Text after guess is confirmed",
+        "importance": "low",
+        "default": "Guess confirmed"
+      },
+      {
+        "name": "userGuessMarker",
+        "type": "text",
+        "label": "Tooltip label for learner's pin",
+        "importance": "low",
+        "default": "Your guess"
+      },
+      {
+        "name": "correctLocationMarker",
+        "type": "text",
+        "label": "Tooltip label for correct location pin",
+        "importance": "low",
+        "default": "Correct location"
+      },
+      {
+        "name": "distanceUnit",
+        "type": "text",
+        "label": "Distance unit label",
+        "importance": "low",
+        "default": "km"
+      },
+      {
+        "name": "feedbackDistance",
+        "type": "text",
+        "label": "Distance feedback message",
+        "description": "Use @distance as placeholder for the calculated distance.",
+        "importance": "low",
+        "default": "Your mark was @distance from the correct location."
+      }
+    ]
+  },
+  {
+    "name": "a11y",
+    "type": "group",
+    "common": true,
+    "label": "Readspeaker",
+    "importance": "low",
+    "fields": [
+      {
+        "name": "checkAnswer",
+        "type": "text",
+        "label": "Assistive technology description for \"Check\" button",
+        "importance": "low",
+        "default": "Check the answer. The distance to the correct location and your score will be shown."
+      },
+      {
+        "name": "tryAgain",
+        "type": "text",
+        "label": "Assistive technology description for \"Retry\" button",
+        "importance": "low",
+        "default": "Retry the task. Reset your pin on the map and start the task over again."
+      },
+      {
+        "name": "showSolution",
+        "type": "text",
+        "label": "Assistive technology description for \"Show solution\" button",
+        "importance": "low",
+        "default": "Show the solution. The correct location will be highlighted on the map."
+      },
+      {
+        "name": "expandMap",
+        "type": "text",
+        "label": "Assistive technology label for expand map button",
+        "importance": "low",
+        "default": "Expand map"
+      },
+      {
+        "name": "shrinkMap",
+        "type": "text",
+        "label": "Assistive technology label for shrink map button",
+        "importance": "low",
+        "default": "Shrink map"
+      },
+      {
+        "name": "hideMap",
+        "type": "text",
+        "label": "Assistive technology label for hide map button",
+        "importance": "low",
+        "default": "Hide map"
+      },
+      {
+        "name": "yourResult",
+        "type": "text",
+        "label": "Your result message",
+        "description": "@score will be replaced by the number of points. @total will be replaced by the maximum possible points.",
+        "importance": "low",
+        "default": "You got @score out of @total points"
+      }
+    ]
   }
 ]

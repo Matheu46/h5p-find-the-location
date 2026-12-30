@@ -1,0 +1,169 @@
+{
+  "semantics": [
+    {
+      "label": "Question",
+      "placeholder": "Describe the task and ask the learner to mark the correct location on the map."
+    },
+    {
+      "label": "Media",
+      "description": "Optional image or video to contextualize the activity."
+    },
+    {
+      "label": "Correct location",
+      "fields": [
+        {
+          "label": "Latitude"
+        },
+        {
+          "label": "Longitude"
+        }
+      ]
+    },
+    {
+      "label": "Tolerance radius",
+      "description": "Distance in kilometers that still grants the maximum score. Scale suggestions: Global (World) = 50 | National (Country) = 5 | Municipal (City) = 0.5"
+    },
+    {
+      "label": "Zero-score distance",
+      "description": "Distance in kilometers at or beyond which the learner receives 0 points. Scale suggestions: Global (World) = 10000 | National (Country) = 2000 | Municipal (City) = 30"
+    },
+    {
+      "label": "Maximum score",
+      "description": "Maximum score reported to the LMS."
+    },
+    {
+      "label": "Overall feedback",
+      "fields": [
+        {
+          "widgets": [
+            {
+              "label": "Default"
+            }
+          ],
+          "label": "Define custom feedback for any score range",
+          "description": "Click the \"Add range\" button to add as many ranges as you need. Example: 0-20% Bad score, 21-91% Average score, 91-100% Great score!",
+          "entity": "range",
+          "field": {
+            "fields": [
+              {
+                "label": "Score range"
+              },
+              {},
+              {
+                "label": "Feedback for defined score range",
+                "placeholder": "Fill in the feedback"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "Behavioural settings",
+      "description": "These options will let you control how the task behaves.",
+      "fields": [
+        {
+          "label": "Enable \"Retry\""
+        },
+        {
+          "label": "Enable \"Show solution\" button"
+        },
+        {
+          "label": "Pass percentage",
+          "description": "Percentage of the maximum score required to pass the task."
+        }
+      ]
+    },
+    {
+      "label": "User interface",
+      "fields": [
+        {
+          "label": "Text for \"Check\" button",
+          "default": "Check"
+        },
+        {
+          "label": "Text for \"Submit\" button",
+          "default": "Submit"
+        },
+        {
+          "label": "Text for \"Retry\" button",
+          "default": "Retry"
+        },
+        {
+          "label": "Text for \"Show solution\" button",
+          "default": "Show solution"
+        },
+        {
+          "label": "Map panel title",
+          "default": "Map"
+        },
+        {
+          "label": "Text for \"Open map\" button",
+          "default": "Open map"
+        },
+        {
+          "label": "Hint text before placing a pin",
+          "default": "Click on the map to place a pin"
+        },
+        {
+          "label": "Text for confirm guess button",
+          "default": "Confirm guess"
+        },
+        {
+          "label": "Text after guess is confirmed",
+          "default": "Guess confirmed"
+        },
+        {
+          "label": "Tooltip label for learner's pin",
+          "default": "Your guess"
+        },
+        {
+          "label": "Tooltip label for correct location pin",
+          "default": "Correct location"
+        },
+        {
+          "label": "Distance unit label"
+        },
+        {
+          "label": "Distance feedback message",
+          "description": "Use @distance as placeholder for the calculated distance.",
+          "default": "Your mark was @distance from the correct location."
+        }
+      ]
+    },
+    {
+      "label": "Readspeaker",
+      "fields": [
+        {
+          "label": "Assistive technology description for \"Check\" button",
+          "default": "Check the answer. The distance to the correct location and your score will be shown."
+        },
+        {
+          "label": "Assistive technology description for \"Retry\" button",
+          "default": "Retry the task. Reset your pin on the map and start the task over again."
+        },
+        {
+          "label": "Assistive technology description for \"Show solution\" button",
+          "default": "Show the solution. The correct location will be highlighted on the map."
+        },
+        {
+          "label": "Assistive technology label for expand map button",
+          "default": "Expand map"
+        },
+        {
+          "label": "Assistive technology label for shrink map button",
+          "default": "Shrink map"
+        },
+        {
+          "label": "Assistive technology label for hide map button",
+          "default": "Hide map"
+        },
+        {
+          "label": "Your result message",
+          "description": "@score will be replaced by the number of points. @total will be replaced by the maximum possible points.",
+          "default": "You got @score out of @total points"
+        }
+      ]
+    }
+  ]
+}

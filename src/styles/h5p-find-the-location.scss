@@ -1,5 +1,60 @@
+/* Hide default H5P Core fullscreen overlay since this library renders its own themed toggle */
+.h5p-content:has(.h5p-find-the-location) > .h5p-content-controls,
+.h5p-find-the-location > .h5p-content-controls {
+  display: none;
+}
+
 .h5p-find-the-location {
   font-family: var(--h5p-theme-font-name, inherit);
+
+  &.h5p-fullscreen,
+  &.h5p-semi-fullscreen {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background-color: var(--h5p-theme-ui-base, #ffffff);
+
+    .h5p-question-content {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .h5p-find-the-location-content {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .h5p-find-the-location-stage {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 400px;
+    }
+  }
+}
+
+.h5p-find-the-location-intro-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--h5p-theme-spacing-s, 12px);
+}
+
+.h5p-find-the-location-intro-text {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  p:first-child {
+    margin-top: 0;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .h5p-find-the-location-content {
@@ -215,6 +270,41 @@
   &.is-confirmed {
     background-color: var(--h5p-theme-feedback-neutral-secondary, #f0f2f5);
     color: var(--h5p-theme-feedback-neutral-main, #1c1d1f);
+  }
+}
+
+/* Activity-level fullscreen toggle button aligned with question introduction */
+.h5p-find-the-location-fullscreen-btn {
+  flex-shrink: 0;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--h5p-theme-stroke-1, #d4d7dc);
+  border-radius: var(--h5p-theme-border-radius-medium, 8px);
+  background-color: var(--h5p-theme-ui-base, #ffffff);
+  color: var(--h5p-theme-text-primary, #1c1d1f);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    background-color: var(--h5p-theme-main-cta-base, #1a73d9);
+    border-color: var(--h5p-theme-main-cta-base, #1a73d9);
+    color: var(--h5p-theme-contrast-cta, #ffffff);
+  }
+
+  &:active {
+    background-color: var(--h5p-theme-main-cta-dark, #145cb3);
+    border-color: var(--h5p-theme-main-cta-dark, #145cb3);
+    color: var(--h5p-theme-contrast-cta, #ffffff);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--h5p-theme-contrast-cta-white, #1a73d9);
+    outline-offset: 2px;
   }
 }
 

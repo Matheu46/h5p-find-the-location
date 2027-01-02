@@ -327,6 +327,20 @@
         "default": "Hide map"
       },
       {
+        "name": "enterFullscreen",
+        "type": "text",
+        "label": "Assistive technology label for enter fullscreen button",
+        "importance": "low",
+        "default": "Enter fullscreen"
+      },
+      {
+        "name": "exitFullscreen",
+        "type": "text",
+        "label": "Assistive technology label for exit fullscreen button",
+        "importance": "low",
+        "default": "Exit fullscreen"
+      },
+      {
         "name": "yourResult",
         "type": "text",
         "label": "Your result message",

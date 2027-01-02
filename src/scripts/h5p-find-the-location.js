@@ -12,6 +12,9 @@ const EXPAND_TRANSITION_DELAY_MS = 280;
 /** @constant {number} COLLAPSE_TRANSITION_DELAY_MS Delay before invalidating map size after reopen. */
 const COLLAPSE_TRANSITION_DELAY_MS = 60;
 
+/** @constant {number} FULLSCREEN_RESIZE_DELAY_MS Delay before invalidating map size after fullscreen change. */
+const FULLSCREEN_RESIZE_DELAY_MS = 100;
+
 /** @constant {number} PERCENT_MULTIPLIER Multiplier to convert ratio to percentage. */
 const PERCENT_MULTIPLIER = 100;
 
@@ -47,6 +50,20 @@ const ICON_PIN = [
   ' stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
   '<path d="M10 2a5.5 5.5 0 0 0-5.5 5.5c0 4.2 5.5 10.5 5.5 10.5s5.5-6.3 5.5-10.5A5.5 5.5 0 0 0 10 2z"/>',
   '<circle cx="10" cy="7.5" r="2"/></svg>',
+].join('');
+
+const ICON_FULLSCREEN_ENTER = [
+  '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor"',
+  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+  '<polyline points="3 7 3 3 7 3"/><polyline points="13 3 17 3 17 7"/>',
+  '<polyline points="17 13 17 17 13 17"/><polyline points="7 17 3 17 3 13"/></svg>',
+].join('');
+
+const ICON_FULLSCREEN_EXIT = [
+  '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor"',
+  ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+  '<polyline points="7 3 7 7 3 7"/><polyline points="17 7 13 7 13 3"/>',
+  '<polyline points="13 17 13 13 17 13"/><polyline points="3 13 7 13 7 17"/></svg>',
 ].join('');
 
 export default class FindTheLocation extends H5P.Question {
@@ -99,6 +116,8 @@ export default class FindTheLocation extends H5P.Question {
         expandMap: 'Expand map',
         shrinkMap: 'Shrink map',
         hideMap: 'Hide map',
+        enterFullscreen: 'Enter fullscreen',
+        exitFullscreen: 'Exit fullscreen',
         yourResult: 'You got @score out of @total points',
       },
     }, params);
@@ -121,11 +140,14 @@ export default class FindTheLocation extends H5P.Question {
     this.hasMedia = Boolean(this.params.media && this.params.media.library);
     this.isMapExpanded = false;
     this.isMapCollapsed = false;
+    this.isFullscreen = false;
 
     this.mapComponent = null;
+    this.stageElement = null;
     this.mapPanel = null;
     this.expandButton = null;
     this.reopenMapButton = null;
+    this.fullscreenButton = null;
     this.statusTextElement = null;
     this.statusBarElement = null;
     this.mediaInstance = null;
@@ -156,11 +178,29 @@ export default class FindTheLocation extends H5P.Question {
    * Register DOM elements with H5P.Question.
    */
   registerDomElements() {
-    // 1. Native H5P.Question introduction at the top
-    if (this.params.question) {
-      const introduction = document.createElement('div');
-      introduction.innerHTML = this.params.question;
-      this.setIntroduction(introduction);
+    const canFullscreen = Boolean(
+      (H5P.canHasFullScreen || H5P.fullscreenSupported) &&
+      (typeof this.isRoot !== 'function' || this.isRoot()),
+    );
+
+    // 1. Native H5P.Question introduction row with activity-level fullscreen toggle
+    if (this.params.question || canFullscreen) {
+      const introRow = document.createElement('div');
+      introRow.className = 'h5p-find-the-location-intro-row';
+
+      if (this.params.question) {
+        const introText = document.createElement('div');
+        introText.className = 'h5p-find-the-location-intro-text';
+        introText.innerHTML = this.params.question;
+        introRow.appendChild(introText);
+      }
+
+      if (canFullscreen) {
+        this.fullscreenButton = this.createFullscreenButton();
+        introRow.appendChild(this.fullscreenButton);
+      }
+
+      this.setIntroduction(introRow);
     }
 
     // 2. Interactive stage (media + floating expandable map panel, or full-stage map)
@@ -169,6 +209,7 @@ export default class FindTheLocation extends H5P.Question {
 
     const stage = document.createElement('div');
     stage.className = `h5p-find-the-location-stage ${this.hasMedia ? 'has-media' : 'is-map-only'}`;
+    this.stageElement = stage;
 
     if (this.hasMedia) {
       this.attachMedia(stage);
@@ -297,7 +338,86 @@ export default class FindTheLocation extends H5P.Question {
       }
     });
 
+    this.on('enterFullScreen', () => {
+      this.handleFullscreenChange(true);
+    });
+
+    this.on('exitFullScreen', () => {
+      this.handleFullscreenChange(false);
+    });
+
     this.restorePreviousState();
+  }
+
+  /**
+   * Create the activity-level fullscreen toggle button.
+   * @returns {HTMLButtonElement} Fullscreen toggle button.
+   */
+  createFullscreenButton() {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'h5p-find-the-location-fullscreen-btn';
+    button.innerHTML = ICON_FULLSCREEN_ENTER;
+    button.title = this.params.a11y.enterFullscreen;
+    button.setAttribute('aria-label', this.params.a11y.enterFullscreen);
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      this.toggleFullscreen();
+    });
+
+    return button;
+  }
+
+  /**
+   * Enter or exit H5P fullscreen mode.
+   */
+  toggleFullscreen() {
+    if (H5P.isFullscreen && typeof H5P.exitFullScreen === 'function') {
+      H5P.exitFullScreen();
+      return;
+    }
+
+    if (!this.stageElement || typeof H5P.fullScreen !== 'function') {
+      return;
+    }
+
+    const $stage = H5P.jQuery(this.stageElement);
+    let $container = $stage.closest('.h5p-container');
+    if (!$container.length) {
+      $container = $stage.closest('.h5p-question');
+    }
+
+    if ($container.length) {
+      H5P.fullScreen($container, this);
+    }
+  }
+
+  /**
+   * Update UI state and redraw map when fullscreen state changes.
+   * @param {boolean} active Whether fullscreen mode is active.
+   */
+  handleFullscreenChange(active) {
+    this.isFullscreen = active;
+
+    if (this.fullscreenButton) {
+      const label = active ?
+        this.params.a11y.exitFullscreen :
+        this.params.a11y.enterFullscreen;
+      this.fullscreenButton.innerHTML = active ? ICON_FULLSCREEN_EXIT : ICON_FULLSCREEN_ENTER;
+      this.fullscreenButton.title = label;
+      this.fullscreenButton.setAttribute('aria-label', label);
+      this.fullscreenButton.setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+
+    setTimeout(() => {
+      if (this.mapComponent) {
+        this.mapComponent.invalidateSize();
+        if (this.solutionShown) {
+          this.mapComponent.fitResultBounds();
+        }
+      }
+      this.trigger('resize');
+    }, FULLSCREEN_RESIZE_DELAY_MS);
   }
 
   /**

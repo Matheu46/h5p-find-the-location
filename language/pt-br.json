@@ -159,6 +159,14 @@
           "default": "Ocultar mapa"
         },
         {
+          "label": "Rótulo para tecnologias assistivas do botão entrar em tela cheia",
+          "default": "Entrar em tela cheia"
+        },
+        {
+          "label": "Rótulo para tecnologias assistivas do botão sair da tela cheia",
+          "default": "Sair da tela cheia"
+        },
+        {
           "label": "Mensagem do seu resultado",
           "description": "@score será substituído pelo número de pontos. @total será substituído pela pontuação máxima possível.",
           "default": "Você obteve @score de @total pontos"

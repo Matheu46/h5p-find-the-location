@@ -159,6 +159,14 @@
           "default": "Hide map"
         },
         {
+          "label": "Assistive technology label for enter fullscreen button",
+          "default": "Enter fullscreen"
+        },
+        {
+          "label": "Assistive technology label for exit fullscreen button",
+          "default": "Exit fullscreen"
+        },
+        {
           "label": "Your result message",
           "description": "@score will be replaced by the number of points. @total will be replaced by the maximum possible points.",
           "default": "You got @score out of @total points"
